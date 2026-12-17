@@ -1,0 +1,112 @@
+{
+ "hub": {
+  "version": "1.0.0",
+  "file": "hub/hub.js",
+  "sha256": "c0acbc6e76535bbf355b157f23311975926d85f1e0d7d09268dfe1636630e114"
+ },
+ "plugins": [
+  {
+   "id": "com.mayloopxo.clipboard-viewer",
+   "kind": "plugin",
+   "name": "Clipboard Viewer",
+   "icon": "📋",
+   "version": "0.2.0.0",
+   "description": "Browse your Windows clipboard history on the deck. The purple key shows the selected item and pastes it; the green keys step to older and newer items. Two pin keys keep favourites ready for one-tap pasting.",
+   "features": [
+    "Rich-text, image and file previews",
+    "Short previews for links, Unreal Engine pastes, locations / rotations / scales",
+    "Pin keys: hold 3 s to pin, name it, tap to paste",
+    "White Clear Pin key: hold 2 s, then press a pin key to empty it",
+    "Undock key turns the deck screen off before you unplug"
+   ],
+   "changelog": "Site icons behind links, faster redraws, lighter clipboard reads",
+   "files": [
+    {
+     "path": "bin/package.json",
+     "sha256": "1239d4d885dcad42201a27ed9324f8f0f760b78700d8db9ced39a511cffe7eae",
+     "size": 18
+    },
+    {
+     "path": "bin/plugin.js",
+     "sha256": "9f8b72019234165dfea0a3c485a2f04d5da52ad5ea6e8c3d5912a1bf0fb90639",
+     "size": 723809
+    },
+    {
+     "path": "imgs/actions/counter/icon.png",
+     "sha256": "8317b276a43bffff4055e94386d8ef5e2d82cf2832b1ec20baa979bc6d30eeb7",
+     "size": 164,
+     "ifMissing": true
+    },
+    {
+     "path": "imgs/actions/counter/icon@2x.png",
+     "sha256": "a122489a55d8c6bd52e51dd10c312b9a457c02cf2d7f362623bd6417eabf2e83",
+     "size": 250,
+     "ifMissing": true
+    },
+    {
+     "path": "imgs/actions/counter/key.png",
+     "sha256": "16f1188cd9781708e460f003d50116ba96097321c102b1f9f7e2b4ca323e58c2",
+     "size": 387,
+     "ifMissing": true
+    },
+    {
+     "path": "imgs/actions/counter/key@2x.png",
+     "sha256": "ac9f57eb0605e67e41a3eef9d337a09c1e2317f230892542f4b9246f433eb22e",
+     "size": 752,
+     "ifMissing": true
+    },
+    {
+     "path": "imgs/plugin/category-icon.png",
+     "sha256": "3be6593b1f7d7834a6c35973d807af84ff7d5e243dfdd68152462e699c78696e",
+     "size": 188,
+     "ifMissing": true
+    },
+    {
+     "path": "imgs/plugin/category-icon@2x.png",
+     "sha256": "8d751d542caae98d49640d7e61c51a859abc141e9a2a20119b34b5bced8847b7",
+     "size": 297,
+     "ifMissing": true
+    },
+    {
+     "path": "imgs/plugin/marketplace.png",
+     "sha256": "db48777cfc2259fdce9818e61d708a6e0ddf005cf755f8d2dfab570748d5a0ec",
+     "size": 1310,
+     "ifMissing": true
+    },
+    {
+     "path": "imgs/plugin/marketplace@2x.png",
+     "sha256": "98d4a41335880b30f6f9b271cea6e30142930a4d8bc4e54be3a2d388838352a8",
+     "size": 3063,
+     "ifMissing": true
+    },
+    {
+     "path": "manifest.json",
+     "sha256": "ec4ce6fd481614accaeed456f93d498b3ef9cedd7baa5230f607054ab31819b9",
+     "size": 2861
+    }
+   ]
+  },
+  {
+   "id": "dock-watcher",
+   "kind": "tool",
+   "name": "Dock Watcher",
+   "icon": "🔌",
+   "version": "1.0.0",
+   "description": "Opens the Stream Deck app when the deck is at your desk monitor and closes it when you dock at the TV. Turns the deck screen off when you walk away, lock, sleep or shut down.",
+   "features": [
+    "Auto open / close by screen",
+    "Screen off when away",
+    "Starts with Windows"
+   ],
+   "detect": "%LOCALAPPDATA%\\StreamDeckDockWatcher\\StreamDeckDockWatcher.exe",
+   "run": "Install-Dock-Watcher.bat",
+   "files": [
+    {
+     "path": "Install-Dock-Watcher.bat",
+     "sha256": "93a9af6b5e6a4e6c8e5541057ac9ec967bf1db1b823d1f422bdd5d4ca2579429",
+     "size": 31418
+    }
+   ]
+  }
+ ]
+}

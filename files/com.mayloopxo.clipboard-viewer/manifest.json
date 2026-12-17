@@ -1,0 +1,121 @@
+{
+	"Name": "clipboard viewer",
+	"Version": "0.2.0.0",
+	"Author": "MayloopXO",
+	"Actions": [
+		{
+			"Name": "Clipboard Viewer",
+			"UUID": "com.mayloopxo.clipboard-viewer.show",
+			"Icon": "imgs/actions/counter/icon",
+			"Tooltip": "Shows the selected clipboard item. Press to paste it.",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/counter/key",
+					"TitleAlignment": "middle"
+				}
+			]
+		},
+		{
+			"Name": "Clipboard Previous",
+			"UUID": "com.mayloopxo.clipboard-viewer.previous",
+			"Icon": "imgs/actions/counter/icon",
+			"Tooltip": "Select the previous (older) clipboard item.",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/counter/key",
+					"TitleAlignment": "middle"
+				}
+			]
+		},
+		{
+			"Name": "Clipboard Next / Clear Pin",
+			"UUID": "com.mayloopxo.clipboard-viewer.next",
+			"Icon": "imgs/actions/counter/icon",
+			"Tooltip": "Select the next (newer) clipboard item. When there is none, it becomes Clear Pin: hold 2 seconds, then press a pin key to empty it.",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/counter/key",
+					"TitleAlignment": "middle"
+				}
+			]
+		},
+		{
+			"Name": "Pinned Paste (Red)",
+			"UUID": "com.mayloopxo.clipboard-viewer.pinred",
+			"Icon": "imgs/actions/counter/icon",
+			"Tooltip": "Hold 3 seconds to pin the selected item and type a name. Tap to paste it.",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/counter/key",
+					"TitleAlignment": "middle"
+				}
+			]
+		},
+		{
+			"Name": "Pinned Paste (Blue)",
+			"UUID": "com.mayloopxo.clipboard-viewer.pinblue",
+			"Icon": "imgs/actions/counter/icon",
+			"Tooltip": "Hold 3 seconds to pin the selected item and type a name. Tap to paste it.",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/counter/key",
+					"TitleAlignment": "middle"
+				}
+			]
+		},
+		{
+			"Name": "Undock (screen off)",
+			"UUID": "com.mayloopxo.clipboard-viewer.undock",
+			"Icon": "imgs/actions/counter/icon",
+			"Tooltip": "Press before unplugging the dock: turns the Stream Deck screen off. Press again to turn it back on.",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/counter/key",
+					"TitleAlignment": "middle"
+				}
+			]
+		}
+	],
+	"Category": "clipboard viewer",
+	"CategoryIcon": "imgs/plugin/category-icon",
+	"CodePath": "bin/plugin.js",
+	"Description": "view your most recent addition to the clipboard",
+	"Icon": "imgs/plugin/marketplace",
+	"SDKVersion": 3,
+	"Software": {
+		"MinimumVersion": "7.1"
+	},
+	"OS": [
+		{
+			"Platform": "mac",
+			"MinimumVersion": "12"
+		},
+		{
+			"Platform": "windows",
+			"MinimumVersion": "10"
+		}
+	],
+	"Nodejs": {
+		"Version": "24",
+		"Debug": "enabled"
+	},
+	"UUID": "com.mayloopxo.clipboard-viewer"
+}

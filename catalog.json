@@ -1,0 +1,32 @@
+{
+  "hub": { "version": "1.0.0", "file": "hub/hub.js" },
+  "plugins": [
+    {
+      "id": "com.mayloopxo.clipboard-viewer",
+      "kind": "plugin",
+      "name": "Clipboard Viewer",
+      "icon": "📋",
+      "version": "0.2.0.0",
+      "description": "Browse your Windows clipboard history on the deck. The purple key shows the selected item and pastes it; the green keys step to older and newer items. Two pin keys keep favourites ready for one-tap pasting.",
+      "features": [
+        "Rich-text, image and file previews",
+        "Short previews for links, Unreal Engine pastes, locations / rotations / scales",
+        "Pin keys: hold 3 s to pin, name it, tap to paste",
+        "White Clear Pin key: hold 2 s, then press a pin key to empty it",
+        "Undock key turns the deck screen off before you unplug"
+      ],
+      "changelog": "Site icons behind links, faster redraws, lighter clipboard reads"
+    },
+    {
+      "id": "dock-watcher",
+      "kind": "tool",
+      "name": "Dock Watcher",
+      "icon": "🔌",
+      "version": "1.0.0",
+      "description": "Opens the Stream Deck app when the deck is at your desk monitor and closes it when you dock at the TV. Turns the deck screen off when you walk away, lock, sleep or shut down.",
+      "features": ["Auto open / close by screen", "Screen off when away", "Starts with Windows"],
+      "detect": "%LOCALAPPDATA%\\StreamDeckDockWatcher\\StreamDeckDockWatcher.exe",
+      "run": "Install-Dock-Watcher.bat"
+    }
+  ]
+}
