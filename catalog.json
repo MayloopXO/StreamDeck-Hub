@@ -1,5 +1,5 @@
 {
-  "hub": { "version": "1.0.0", "file": "hub/hub.js" },
+  "hub": { "version": "1.0.1", "file": "hub/hub.js" },
   "plugins": [
     {
       "id": "com.mayloopxo.clipboard-viewer",

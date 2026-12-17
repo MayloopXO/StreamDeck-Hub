@@ -1,8 +1,8 @@
 {
  "hub": {
-  "version": "1.0.0",
+  "version": "1.0.1",
   "file": "hub/hub.js",
-  "sha256": "c0acbc6e76535bbf355b157f23311975926d85f1e0d7d09268dfe1636630e114"
+  "sha256": "0b006a9e9308d145620092e9b6866bbfe87ca29ca24bddcbca20bfe15b6b01d5"
  },
  "plugins": [
   {

@@ -8,7 +8,7 @@ const path = require("path");
 const crypto = require("crypto");
 const { spawn, exec } = require("child_process");
 
-const HUB_VERSION = "1.0.0";
+const HUB_VERSION = "1.0.1";
 const PORT = 47653;
 const IS_WIN = process.platform === "win32";
 const HOME = process.env.HUB_HOME || path.join(process.env.APPDATA || path.join(os.homedir(), ".config"), "StreamDeckHub");
@@ -114,7 +114,7 @@ async function installEntry(id) {
   if (p.kind === "tool") {
     if (p.run && IS_WIN) {
       const target = path.join(root, p.run);
-      spawn("cmd.exe", ["/c", "start", '""', "cmd.exe", "/c", target], { detached: true, stdio: "ignore", windowsHide: false }).unref();
+      exec(`start "" cmd.exe /c "${target}"`, { windowsHide: false }, () => {}); // string form: Node mangles an empty "" title argument
     }
     const st = readJson(STATE_FILE, {}); st.tools = st.tools || {}; st.tools[p.id] = p.version; writeJson(STATE_FILE, st);
     return { changed, message: p.run ? "Installer started in a new window" : "Done" };
@@ -192,11 +192,16 @@ function openUi() {
   if (process.env.HUB_NO_OPEN) return;
   const url = `http://127.0.0.1:${PORT}/`;
   if (IS_WIN) {
-    const p = spawn("cmd.exe", ["/c", "start", '""', "msedge", `--app=${url}`, "--window-size=1060,760"], { detached: true, stdio: "ignore", windowsHide: true });
-    p.on("error", () => spawn("cmd.exe", ["/c", "start", '""', url], { detached: true, stdio: "ignore", windowsHide: true }).unref());
-    p.unref();
+    // open Edge as an app window straight from its exe (no cmd/start quoting); fall back to the default browser
+    const dirs = [process.env["ProgramFiles(x86)"], process.env.ProgramFiles, process.env.LOCALAPPDATA].filter(Boolean);
+    const edge = dirs.map((d) => path.join(d, "Microsoft", "Edge", "Application", "msedge.exe")).find((f) => fs.existsSync(f));
+    if (edge) { const c = spawn(edge, [`--app=${url}`, "--window-size=1060,760"], { detached: true, stdio: "ignore" }); c.on("error", () => exec(`start "" "${url}"`)); c.unref(); }
+    else exec(`start "" "${url}"`, { windowsHide: true }, () => {});
   } else spawn("xdg-open", [url], { detached: true, stdio: "ignore" }).on("error", () => {}).unref();
 }
+
+process.on("uncaughtException", (e) => { console.error("uncaught:", e && e.stack || e); });
+process.on("unhandledRejection", (e) => { console.error("unhandled:", e && e.stack || e); });
 
 let tries = 0;
 function start() {
